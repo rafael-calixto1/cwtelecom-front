@@ -1,0 +1,261 @@
+/* Header Conexão Web Telecom — cores/medidas extraídas de cwtelecom.net.br */
+
+:root {
+  --cw-primary: #0aa52b;   /* rgb(10, 165, 43)  */
+  --cw-secondary: #bdf903; /* rgb(189, 249, 3)  */
+  --cw-social: #969696;    /* rgb(150, 150, 150) */
+  --cw-font: 'Poppins', Arial, Helvetica, sans-serif;
+}
+
+.cw-header {
+  font-family: var(--cw-font);
+  position: relative;
+  z-index: 1000;
+}
+
+/* ---------- Barra superior verde ---------- */
+.cw-topbar {
+  background: var(--cw-primary);
+  color: #000;
+  font-size: 14px;
+  font-weight: 400;
+  padding: 24px 160px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cw-topbar-links {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.cw-topbar a {
+  color: #000;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.cw-topbar a:hover {
+  opacity: 0.7;
+}
+
+.cw-topbar-cupom,
+.cw-topbar-address {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- Barra principal branca ---------- */
+.cw-mainbar {
+  background: #fff;
+  border-bottom: 5px solid var(--cw-secondary);
+  padding: 32px 160px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+}
+
+.cw-logo img {
+  width: 56px;
+  height: 60px;
+  display: block;
+  object-fit: contain;
+}
+
+/* Navegação */
+.cw-nav {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.cw-nav a {
+  color: var(--cw-primary);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  text-transform: none;
+  letter-spacing: normal;
+  transition: color 0.2s ease;
+}
+
+.cw-nav a:hover {
+  color: #000;
+}
+
+/* Ações à direita */
+.cw-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 40px;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  text-transform: none;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.cw-btn-whatsapp {
+  background: var(--cw-secondary);
+  color: #000;
+  border: 0;
+}
+
+.cw-btn-whatsapp:hover {
+  filter: brightness(0.94);
+}
+
+.cw-btn-outline {
+  background: #fff;
+  color: var(--cw-primary);
+  border: 3px solid var(--cw-primary);
+}
+
+.cw-btn-outline:hover {
+  background: var(--cw-primary);
+  color: #fff;
+}
+
+.cw-socials {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: 8px;
+}
+
+.cw-socials a {
+  color: var(--cw-social);
+  display: inline-flex;
+  transition: color 0.2s ease;
+}
+
+.cw-socials a:hover {
+  color: var(--cw-primary);
+}
+
+/* Botão hambúrguer */
+.cw-burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.cw-burger span {
+  width: 25px;
+  height: 3px;
+  background: var(--cw-primary);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.cw-burger.is-open span:nth-child(1) {
+  transform: rotate(45deg) translate(6px, 6px);
+}
+
+.cw-burger.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.cw-burger.is-open span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 1280px) {
+  .cw-topbar {
+    padding: 24px 40px;
+  }
+
+  .cw-mainbar {
+    padding: 24px 40px;
+  }
+
+  .cw-nav,
+  .cw-actions {
+    gap: 20px;
+  }
+
+  .cw-btn {
+    padding: 12px 22px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .cw-topbar {
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px 20px;
+    text-align: center;
+  }
+
+  .cw-topbar-links {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .cw-mainbar {
+    flex-wrap: wrap;
+    padding: 20px;
+  }
+
+  .cw-burger {
+    display: flex;
+    order: 2;
+  }
+
+  .cw-nav,
+  .cw-actions {
+    order: 3;
+    width: 100%;
+    max-height: 0;
+    overflow: hidden;
+    flex-direction: column;
+    gap: 0;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+  }
+
+  .cw-nav.is-open {
+    max-height: 400px;
+    padding-top: 16px;
+  }
+
+  .cw-actions.is-open {
+    max-height: 400px;
+    gap: 12px;
+    padding: 16px 0 4px;
+  }
+
+  .cw-nav a {
+    width: 100%;
+    padding: 12px 0;
+    text-align: center;
+    border-bottom: 1px solid #f0f0f0;
+  }
+
+  .cw-btn {
+    width: 100%;
+  }
+
+  .cw-socials {
+    margin-left: 0;
+    justify-content: center;
+  }
+}
